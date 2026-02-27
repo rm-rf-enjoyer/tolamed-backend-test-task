@@ -1,20 +1,28 @@
 import { Sequelize } from 'sequelize';
+import { BonusTransaction, initBonusTransactionModel } from './models/BonusTransaction';
+import { User, initUserModel } from './models/User';
 
-import { initBonusTransactionModel, BonusTransaction } from './models/BonusTransaction';
-import { initUserModel, User } from './models/User';
+const isTest = process.env.NODE_ENV === 'test';
 
-const DB_HOST = process.env.DB_HOST || 'postgres';
-const DB_PORT = Number(process.env.DB_PORT || 5432);
+const DB_HOST = process.env.DB_HOST || (isTest ? 'localhost' : 'postgres');
+const DB_PORT = isTest ? 5433 : Number(process.env.DB_PORT || 5432);
 const DB_NAME = process.env.DB_NAME || 'appdb';
 const DB_USER = process.env.DB_USER || 'app';
 const DB_PASSWORD = process.env.DB_PASSWORD || 'app';
+
+console.log(`[DB] Connecting to ${DB_HOST}:${DB_PORT} (${isTest ? 'test' : 'development'})`);
 
 export const sequelize = new Sequelize(DB_NAME, DB_USER, DB_PASSWORD, {
   host: DB_HOST,
   port: DB_PORT,
   dialect: 'postgres',
-  logging: false,
+  logging: console.log, // ВКЛЮЧАЕМ ЛОГИ SQL
 });
+
+// Проверяем подключение
+sequelize.authenticate()
+  .then(() => console.log('✅ Database connection OK'))
+  .catch(err => console.error('❌ Database connection error:', err));
 
 initUserModel(sequelize);
 initBonusTransactionModel(sequelize);

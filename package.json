@@ -7,8 +7,9 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "migrate": "sequelize-cli db:migrate --migrations-path migrations --url \"$DATABASE_URL\"",
-    "test": "jest --runInBand",
-    "test:watch": "jest --watch"
+    "test": "tsc && jest --runInBand",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
   },
   "dependencies": {
     "bullmq": "^5.17.10",
@@ -20,10 +21,17 @@
     "sequelize": "^6.37.3"
   },
   "devDependencies": {
-    "@types/express": "^4.17.21",
+    "@babel/core": "^7.29.0",
+    "@babel/preset-env": "^7.29.0",
+    "@types/express": "^4.17.25",
+    "@types/jest": "^30.0.0",
     "@types/node": "^20.14.11",
+    "babel-jest": "^30.2.0",
     "jest": "^30.2.0",
     "sequelize-cli": "^6.6.2",
+    "sqlite3": "^5.1.7",
+    "supertest": "^7.2.2",
+    "ts-jest": "^29.4.6",
     "ts-node-dev": "^2.0.0",
     "typescript": "^5.5.4"
   }
